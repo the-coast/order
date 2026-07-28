@@ -2,77 +2,269 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>粘贴容器对比测试</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>订单序号汇总</title>
+  
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E8%AE%A2%E5%8D%95%E6%B1%87%E6%80%BB%22%2C%22short_name%22%3A%22%E8%AE%A2%E5%8D%95%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f5f7fb%22%2C%22theme_color%22%3A%22%232e86de%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAAAXNSR0IArs4c6QAAA2VJREFUeJzt3U1oE2Ecx%2FFPMvNiKthWrcWX4kFBRXrzIljwIgq%2BCx48KR4KXkS8CeJLEbxY8OJBxZPgQfAgKAiCCoIXQZCiVatYPbRp%2B5LZ2c2zyYNJG9pmk7bJZqf5fQLJbhe%2B%2F2ef3Z3CVZKUUkoppZRSSimllFJKKaWUUkoppZRS6m%2FCJDuA%2BV4AfeAXe3b7P4Nf7NntZ4kfOWKTPHioJYCzgA68BApqLQHohdCeyc%2FyevpTYEeSgzUHDhoBbgGDeGc8%2F1zBKlBJdlyz7k5FfiPPa6MJ%2BAKMYBT%2Fb8g4isAu4DzQmexAs%2BVOFLzSMCn%2FADcQBPoCn2AJ7Ad2Ac1JCTR7zgRjJCH5X0AN2IG%2F4c0VWwQ2Ah1AZ%2FAAc%2B9MYCxNJj8BxAmfQMCS%2F3%2B5YxFYC9QCD3x5lwPLgc5m3%2BIAc3%2BXMZZGk58BUrIk3Sz5YAHYC3uJ%2BMVFLHfvAxp7HGAQM5%2BaTH4UkMnySP5%2FBdAW2EucxVKEZ4EbDFT0cqD2JwAqsle7nJpKfgCwxCO3pLAd7%2BBHPHq5Y9P9tTDL7P0bAVAHvOFgv9admkp%2BXLIctc32mLIVb8M77lF9%2FgAABi5vuDSVN%2FkZWHVry4y11GXcNXje0j9ewMu%2B4OGtFprmSf5X%2BD4AyrwPvA9fEfgceO%2FBW9I%2BDWQsDz7jl5S4R4CvAc9d8DdAuwKf1QLHEpLfAnwFnAIXYAfwFngV4EvBAWzC5sAtgo%2B3g%2FPfPO6hH%2B8AvAN2A3vxBvYZ3pNqAdp9bvtf0AM0A2N%2BN%2BwEekM%2ByBM4UwHKnSEcw7kDuBL4a%2FACoBK4G%2FhoNV4Pw0eNQ4F%2BYp%2BxXmvI4C0sjmAQlyg84O8l%2FA3Qj5MvKrkAHkb2Vz%2F%2B5PCfC1jLP4yzCy9tgN3gJeB%2B0EW8jnwCcP3bBKYB%2B6l7A8vMSSX1%2BCQ5hFHgKl1%2Fl1GJt5ktuLPmCVAXaL3kd4XWAPDcyh%2FXjl0rP21r4XNY%2BqHjhIF32BhAAdtO1f5x3jFbIDT%2F%2FwBGG73HlA73MMAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22100x100%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="订单汇总">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAAAXNSR0IArs4c6QAAA2VJREFUeJzt3U1oE2Ecx%2FFPMvNiKthWrcWX4kFBRXrzIljwIgq%2BCx48KR4KXkS8CeJLEbxY8OJBxZPgQfAgKAiCCoIXQZCiVatYPbRp%2B5LZ2c2zyYNJG9pmk7bJZqf5fQLJbhe%2B%2F2ef3Z3CVZKUUkoppZRSSimllFJKKaWUUkoppZRS6m%2FCJDuA%2BV4AfeAXe3b7P4Nf7NntZ4kfOWKTPHioJYCzgA68BApqLQHohdCeyc%2FyevpTYEeSgzUHDhoBbgGDeGc8%2F1zBKlBJdlyz7k5FfiPPa6MJ%2BAKMYBT%2Fb8g4isAu4DzQmexAs%2BVOFLzSMCn%2FADcQBPoCn2AJ7Ad2Ac1JCTR7zgRjJCH5X0AN2IG%2F4c0VWwQ2Ah1AZ%2FAAc%2B9MYCxNJj8BxAmfQMCS%2F3%2B5YxFYC9QCD3x5lwPLgc5m3%2BIAc3%2BXMZZGk58BUrIk3Sz5YAHYC3uJ%2BMVFLHfvAxp7HGAQM5%2BaTH4UkMnySP5%2FBdAW2EucxVKEZ4EbDFT0cqD2JwAqsle7nJpKfgCwxCO3pLAd7%2BBHPHq5Y9P9tTDL7P0bAVAHvOFgv9admkp%2BXLIctc32mLIVb8M77lF9%2FgAABi5vuDSVN%2FkZWHVry4y11GXcNXje0j9ewMu%2B4OGtFprmSf5X%2BD4AyrwPvA9fEfgceO%2FBW9I%2BDWQsDz7jl5S4R4CvAc9d8DdAuwKf1QLHEpLfAnwFnAIXYAfwFngV4EvBAWzC5sAtgo%2B3g%2FPfPO6hH%2B8AvAN2A3vxBvYZ3pNqAdp9bvtf0AM0A2N%2BN%2BwEekM%2ByBM4UwHKnSEcw7kDuBL4a%2FACoBK4G%2FhoNV4Pw0eNQ4F%2BYp%2BxXmvI4C0sjmAQlyg84O8l%2FA3Qj5MvKrkAHkb2Vz%2F%2B5PCfC1jLP4yzCy9tgN3gJeB%2B0EW8jnwCcP3bBKYB%2B6l7A8vMSSX1%2BCQ5hFHgKl1%2Fl1GJt5ktuLPmCVAXaL3kd4XWAPDcyh%2FXjl0rP21r4XNY%2BqHjhIF32BhAAdtO1f5x3jFbIDT%2F%2FwBGG73HlA73MMAAAAASUVORK5CYII=">
+  
   <style>
-    body { padding: 16px; font-family: sans-serif; }
-    h2 { margin-top: 24px; }
-    textarea, .editable {
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 0 16px;
+      background: #f5f7fb;
+      color: #333;
+    }
+    h1 { text-align: center; color: #2c3e50; margin-bottom: 5px; font-size: 1.5rem; }
+    .sub { text-align: center; color: #7f8c8d; margin-bottom: 15px; font-size: 14px; }
+
+    /* 可编辑区域样式（替代 textarea） */
+    .editable-area {
       width: 100%;
-      min-height: 150px;
-      border: 2px solid #d0d7de;
-      border-radius: 8px;
+      min-height: 160px;
+      max-height: 300px;
       padding: 12px;
-      font-size: 16px;
-      box-sizing: border-box;
-      margin-bottom: 10px;
+      font-size: 15px;
+      border: 2px solid #d0d7de;
+      border-radius: 12px;
       background: #fff;
+      box-sizing: border-box;
+      transition: border 0.2s;
       white-space: pre-wrap;
       word-break: break-all;
-    }
-    .editable {
       overflow-y: auto;
+      color: #333;
+      /* 模拟 placeholder */
+    }
+    .editable-area:empty:before {
+      content: attr(placeholder);
+      color: #aaa;
+    }
+    .editable-area:focus {
+      outline: none;
+      border-color: #4a90d9;
+      box-shadow: 0 0 0 3px rgba(74,144,217,0.2);
+    }
+
+    .clear-btn {
+      display: block;
+      text-align: right;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .clear-btn button {
+      background: rgba(0,0,0,0.05);
+      color: #666;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+      flex-wrap: wrap;
     }
     button {
-      font-size: 16px;
-      padding: 10px 20px;
-      margin: 5px;
+      flex: 1;
+      min-width: 70px;
+      padding: 12px 5px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
     }
-    .result {
-      background: #f0f0f0;
-      padding: 10px;
-      margin-top: 5px;
+    .btn-add { background: #27ae60; color: white; }
+    .btn-add:hover { background: #219150; }
+    .btn-cover { background: #2e86de; color: white; }
+    .btn-cover:hover { background: #1b6dc1; }
+    .btn-reset { background: #e0e6ed; color: #2c3e50; }
+    .btn-reset:hover { background: #ced6e0; }
+    .btn-copy { background: #f39c12; color: white; }
+    .btn-copy:hover { background: #d68910; }
+    button:active { transform: scale(0.97); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid #ecf0f1;
+      font-size: 14px;
+    }
+    th { background: #f0f4f8; font-weight: 700; color: #2c3e50; }
+    tr:last-child td { border-bottom: none; }
+    .zero-qty { color: #b0b8c1; }
+    .footer-note { text-align: center; font-size: 12px; color: #95a5a6; margin-top: 20px; }
+    .accumulated-badge {
+      display: inline-block;
+      background: #27ae60;
+      color: white;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 6px;
+      vertical-align: middle;
     }
   </style>
 </head>
 <body>
-  <h1>粘贴测试</h1>
-  <p>在微信中复制多条消息，然后分别尝试下面的两种框手动粘贴（长按 → 粘贴）。</p >
+  <h1>📦 订单序号汇总计算器</h1>
+  <p class="sub">粘贴聊天订单，自动忽略网名/日期 <span class="accumulated-badge">支持累积</span></p >
 
-  <h2>1. 传统 textarea</h2>
-  <textarea id="ta" placeholder="在这里长按粘贴..."></textarea>
-  <button onclick="check('ta')">查看 textarea 内容行数</button>
-  <div class="result" id="taResult"></div>
+  <!-- 可编辑输入区（div contenteditable） -->
+  <div id="orderInput" class="editable-area" contenteditable="true" placeholder="在此处长按粘贴微信多选的消息……"></div>
+  <div class="clear-btn">
+    <button onclick="clearInput()">✕ 清空输入区</button>
+  </div>
 
-  <h2>2. contenteditable div（可编辑区域）</h2>
-  <div class="editable" id="editable" contenteditable="true" placeholder="在这里长按粘贴..."></div>
-  <button onclick="check('editable')">查看 div 内容行数</button>
-  <div class="result" id="editableResult"></div>
+  <div class="btn-group">
+    <button class="btn-add" onclick="addToTotal()">➕ 累加计算</button>
+    <button class="btn-cover" onclick="coverCalculate()">📋 覆盖计算</button>
+    <button class="btn-reset" onclick="resetAll()">🔄 重置清空</button>
+    <button class="btn-copy" onclick="copyResult()">📤 复制结果</button>
+  </div>
 
-  <h2>3. 一键读取剪贴板（JS API）</h2>
-  <button onclick="readClipboard()">📋 点此读取剪贴板</button>
-  <div class="result" id="clipboardResult"></div>
+  <table id="resultTable">
+    <thead>
+      <tr><th>序号</th><th>总数量</th></tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="2" style="color:#7f8c8d;">暂无数据，请粘贴订单后点击计算</td></tr>
+    </tbody>
+  </table>
+
+  <p class="footer-note">数据仅在浏览器中计算，不会上传</p >
 
   <script>
-    function check(type) {
-      let text = '';
-      if (type === 'ta') {
-        text = document.getElementById('ta').value;
-      } else {
-        text = document.getElementById('editable').innerText;
-      }
-      const lines = text.split('\n');
-      document.getElementById(type + 'Result').innerText = `识别到的行数：${lines.length}\n前5行预览：\n${lines.slice(0,5).join('\n')}`;
+    let accumulatedTotals = new Array(51).fill(0);
+    const editableDiv = document.getElementById('orderInput');
+
+    // 清空可编辑区域
+    function clearInput() {
+      editableDiv.innerText = '';
     }
 
-    async function readClipboard() {
-      try {
-        const text = await navigator.clipboard.readText();
-        const lines = text.split('\n');
-        document.getElementById('clipboardResult').innerText = `读取到的行数：${lines.length}\n前5行预览：\n${lines.slice(0,5).join('\n')}`;
-      } catch (err) {
-        document.getElementById('clipboardResult').innerText = '读取剪贴板失败：' + err;
+    // 从可编辑区域获取文本并解析
+    function parseOrders(inputText) {
+      const result = {};
+      const normalized = inputText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      const lines = normalized.split('\n');
+      for (let line of lines) {
+        line = line.trim();
+        if (line === '') continue;
+        if (!line.includes('各')) continue;
+        const geIndex = line.indexOf('各');
+        const seqPart = line.substring(0, geIndex).trim();
+        const qtyPart = line.substring(geIndex + 1).trim();
+        const qtyMatch = qtyPart.match(/\d+/);
+        if (!qtyMatch) continue;
+        const qty = parseInt(qtyMatch[0], 10);
+        if (isNaN(qty)) continue;
+        const seqs = seqPart.split('.').map(s => s.trim()).filter(s => s !== '');
+        for (let seq of seqs) {
+          const num = parseInt(seq, 10);
+          if (num >= 1 && num <= 50) {
+            result[num] = (result[num] || 0) + qty;
+          }
+        }
       }
+      return result;
+    }
+
+    function refreshTable() {
+      let html = '';
+      for (let i = 1; i <= 50; i++) {
+        const seqStr = String(i).padStart(2, '0');
+        const qty = accumulatedTotals[i];
+        const zeroClass = qty === 0 ? ' class="zero-qty"' : '';
+        html += `<tr${zeroClass}><td>${seqStr}</td><td>${qty}</td></tr>`;
+      }
+      document.querySelector('#resultTable thead').innerHTML = '<tr><th>序号</th><th>总数量</th></tr>';
+      document.querySelector('#resultTable tbody').innerHTML = html;
+    }
+
+    function addToTotal() {
+      const input = editableDiv.innerText.trim();
+      if (!input) { alert('请先粘贴订单文本'); return; }
+      const parsed = parseOrders(input);
+      for (const [num, qty] of Object.entries(parsed)) {
+        accumulatedTotals[num] += qty;
+      }
+      refreshTable();
+    }
+
+    function coverCalculate() {
+      const input = editableDiv.innerText.trim();
+      if (!input) { alert('请先粘贴订单文本'); return; }
+      accumulatedTotals.fill(0);
+      const parsed = parseOrders(input);
+      for (const [num, qty] of Object.entries(parsed)) {
+        accumulatedTotals[num] = qty;
+      }
+      refreshTable();
+    }
+
+    function resetAll() {
+      accumulatedTotals.fill(0);
+      editableDiv.innerText = '';
+      document.querySelector('#resultTable thead').innerHTML = '<tr><th>序号</th><th>总数量</th></tr>';
+      document.querySelector('#resultTable tbody').innerHTML =
+        '<tr><td colspan="2" style="color:#7f8c8d;">暂无数据，请粘贴订单后点击计算</td></tr>';
+    }
+
+    async function copyResult() {
+      const lines = [];
+      for (let i = 1; i <= 50; i++) {
+        if (accumulatedTotals[i] > 0) {
+          const seqStr = String(i).padStart(2, '0');
+          lines.push(`${seqStr}\t${accumulatedTotals[i]}`);
+        }
+      }
+      if (lines.length === 0) {
+        alert('当前没有有效订单数据，请先计算。');
+        return;
+      }
+      const textToCopy = lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        alert('已复制汇总结果！（仅含数量>0的序号）');
+      } catch (err) {
+        const fallbackTextarea = document.createElement('textarea');
+        fallbackTextarea.value = textToCopy;
+        document.body.appendChild(fallbackTextarea);
+        fallbackTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(fallbackTextarea);
+        alert('已复制汇总结果（降级模式）。');
+      }
+    }
+
+    // PWA 离线缓存
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register("data:application/javascript," + encodeURIComponent(
+          "self.addEventListener('install',e=>{e.waitUntil(caches.open('v1').then(c=>c.addAll(['./'])));});" +
+          "self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});"
+        ));
+      });
     }
   </script>
 </body>
