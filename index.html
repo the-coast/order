@@ -22,7 +22,6 @@
     h1 { text-align: center; color: #2c3e50; margin-bottom: 5px; font-size: 1.5rem; }
     .sub { text-align: center; color: #7f8c8d; margin-bottom: 15px; font-size: 14px; }
 
-    /* 可编辑区域样式（替代 textarea） */
     .editable-area {
       width: 100%;
       min-height: 160px;
@@ -38,7 +37,6 @@
       word-break: break-all;
       overflow-y: auto;
       color: #333;
-      /* 模拟 placeholder */
     }
     .editable-area:empty:before {
       content: attr(placeholder);
@@ -94,10 +92,21 @@
     .btn-copy:hover { background: #d68910; }
     button:active { transform: scale(0.97); }
 
+    .total-sum {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 10px 0;
+      background: #f0f4f8;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 15px;
+      margin-top: 10px;
       background: white;
       border-radius: 12px;
       overflow: hidden;
@@ -129,7 +138,6 @@
   <h1>📦 订单序号汇总计算器</h1>
   <p class="sub">粘贴聊天订单，自动忽略网名/日期 <span class="accumulated-badge">支持累积</span></p >
 
-  <!-- 可编辑输入区（div contenteditable） -->
   <div id="orderInput" class="editable-area" contenteditable="true" placeholder="在此处长按粘贴微信多选的消息……"></div>
   <div class="clear-btn">
     <button onclick="clearInput()">✕ 清空输入区</button>
@@ -141,6 +149,8 @@
     <button class="btn-reset" onclick="resetAll()">🔄 重置清空</button>
     <button class="btn-copy" onclick="copyResult()">📤 复制结果</button>
   </div>
+
+  <div id="totalDisplay" class="total-sum" style="display: none;"></div>
 
   <table id="resultTable">
     <thead>
@@ -156,13 +166,12 @@
   <script>
     let accumulatedTotals = new Array(51).fill(0);
     const editableDiv = document.getElementById('orderInput');
+    const totalDisplay = document.getElementById('totalDisplay');
 
-    // 清空可编辑区域
     function clearInput() {
       editableDiv.innerText = '';
     }
 
-    // 从可编辑区域获取文本并解析
     function parseOrders(inputText) {
       const result = {};
       const normalized = inputText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
@@ -171,6 +180,7 @@
         line = line.trim();
         if (line === '') continue;
         if (!line.includes('各')) continue;
+
         const geIndex = line.indexOf('各');
         const seqPart = line.substring(0, geIndex).trim();
         const qtyPart = line.substring(geIndex + 1).trim();
@@ -178,7 +188,8 @@
         if (!qtyMatch) continue;
         const qty = parseInt(qtyMatch[0], 10);
         if (isNaN(qty)) continue;
-        const seqs = seqPart.split('.').map(s => s.trim()).filter(s => s !== '');
+
+        const seqs = seqPart.split(/[,\s.]+/).filter(s => s !== '');
         for (let seq of seqs) {
           const num = parseInt(seq, 10);
           if (num >= 1 && num <= 50) {
@@ -189,7 +200,16 @@
       return result;
     }
 
+    function computeTotal() {
+      return accumulatedTotals.reduce((sum, val, idx) => idx >= 1 ? sum + val : sum, 0);
+    }
+
     function refreshTable() {
+      // 显示总数量
+      const total = computeTotal();
+      totalDisplay.innerText = `📊 总数量（全部序号）：${total}`;
+      totalDisplay.style.display = 'block';
+
       let html = '';
       for (let i = 1; i <= 50; i++) {
         const seqStr = String(i).padStart(2, '0');
@@ -225,27 +245,31 @@
     function resetAll() {
       accumulatedTotals.fill(0);
       editableDiv.innerText = '';
+      totalDisplay.style.display = 'none';
       document.querySelector('#resultTable thead').innerHTML = '<tr><th>序号</th><th>总数量</th></tr>';
       document.querySelector('#resultTable tbody').innerHTML =
         '<tr><td colspan="2" style="color:#7f8c8d;">暂无数据，请粘贴订单后点击计算</td></tr>';
     }
 
     async function copyResult() {
+      const total = computeTotal();
       const lines = [];
+      // 第一行：总数量
+      lines.push(`总计\t${total}`);
       for (let i = 1; i <= 50; i++) {
         if (accumulatedTotals[i] > 0) {
           const seqStr = String(i).padStart(2, '0');
           lines.push(`${seqStr}\t${accumulatedTotals[i]}`);
         }
       }
-      if (lines.length === 0) {
+      if (total === 0 && lines.length === 1) {
         alert('当前没有有效订单数据，请先计算。');
         return;
       }
       const textToCopy = lines.join('\n');
       try {
         await navigator.clipboard.writeText(textToCopy);
-        alert('已复制汇总结果！（仅含数量>0的序号）');
+        alert('已复制汇总结果！包含总计和所有有数量的序号。');
       } catch (err) {
         const fallbackTextarea = document.createElement('textarea');
         fallbackTextarea.value = textToCopy;
@@ -257,7 +281,6 @@
       }
     }
 
-    // PWA 离线缓存
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register("data:application/javascript," + encodeURIComponent(
